@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  /* Rede de segurança contra overflow horizontal acidental (ex.: -mx-4 nos carrosséis). */
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  @apply bg-base-950 text-white font-body antialiased;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+::selection {
+  @apply bg-neon-pink/40 text-white;
+}
+
+/* Scrollbar discreta, combinando com o fundo escuro */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0b12;
+}
+::-webkit-scrollbar-thumb {
+  background: #48464e;
+  border-radius: 9999px;
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  /*
+    Soma a área segura ao padding-bottom já existente (ex.: py-4) em vez de
+    substituí-lo — caso contrário, em telas sem "notch"/home indicator o
+    env() zera o padding inferior e o conteúdo fica descentralizado.
+  */
+  .safe-bottom {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Palavra gigante e discreta usada como textura de fundo em algumas seções. */
+  .bg-word {
+    @apply pointer-events-none absolute select-none font-display uppercase leading-none text-white/[0.035];
+  }
+
+  /* Etiqueta "rabiscada" no estilo marcador/spray, usada em kickers e selos. */
+  .font-tag {
+    letter-spacing: 0.04em;
+  }
+
+  /* Esconde a scrollbar visualmente em carrosséis horizontais, mantendo o scroll funcional. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Deixa o último link do rodapé acessível acima do atalho flutuante. */
+@media (min-width: 640px) {
+  footer:has(+ .cart-shortcut) {
+    padding-bottom: 7rem;
+  }
+}
+
+/* O fundo só se move enquanto o topo da página sai de vista. */
+@keyframes mural-scroll {
+  to { transform: translateY(32px); }
+}
+
+@keyframes enter-results {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root)) {
+    #topo picture {
+      animation: mural-scroll linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 700px;
+    }
+  }
+
+  .category-results, .cart-feedback {
+    animation: enter-results 280ms ease-out;
+  }
+
+  .buyable, .buyable img, .buyable button {
+    transition: transform 300ms ease-out, border-color 300ms ease-out;
+  }
+
+  .buyable button:active {
+    transform: scale(.92);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .buyable:hover, .buyable:focus-within {
+      transform: translateY(-3px);
+      border-color: rgb(255 122 26 / 55%);
+    }
+
+    .buyable:hover img {
+      transform: scale(1.06);
+    }
+
+    .buyable button:hover:not(:active) {
+      transform: scale(1.05);
+    }
+
+    .buyable .add-button:hover svg {
+      transform: rotate(90deg);
+    }
+
+    .buyable .add-button svg {
+      transition: transform 300ms ease-out;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .animate-fade-up, .reveal-section {
+    opacity: 1;
+    transform: none;
+  }
+
+  button:active, a:hover, a:active, .group:hover img {
+    transform: none !important;
+  }
+}
