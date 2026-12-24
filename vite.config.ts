@@ -1,10 +1,16 @@
-import { createServer, defineConfig } from 'vite'
+import { createServer, defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { mapsUrl, siteConfig } from './src/config/site'
 
-const { url, brandName, address, businessHours } = siteConfig
+const { brandName, address, businessHours } = siteConfig
+// A URL pública é a mesma em produção e nas prévias de branches.
+const publicUrl = loadEnv('production', '.', 'VITE_SITE_URL').VITE_SITE_URL?.trim() || siteConfig.url
+if (!/^https:\/\/[a-z0-9.-]+\/?$/i.test(publicUrl)) {
+  throw new Error('VITE_SITE_URL deve conter o domínio público com https:// e sem caminho.')
+}
+const url = publicUrl.replace(/\/?$/, '/')
 const image = url + 'images/grafite-panoramico.webp'
 const business = {
   '@context': 'https://schema.org',

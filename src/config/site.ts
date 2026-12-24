@@ -6,7 +6,7 @@
  */
 export const siteConfig = {
   brandName: 'Dose Certa Bebidas',
-  url: 'https://dose-certa-bebidas.vercel.app/',
+  url: 'https://dose-certa-bebidas.pages.dev/',
   tagline: 'Monte o seu copão!',
 
   /**
