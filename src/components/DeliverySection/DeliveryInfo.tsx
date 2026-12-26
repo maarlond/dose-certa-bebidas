@@ -22,7 +22,9 @@ const rows = [
   {
     icon: 'clock',
     label: 'Horário',
-    value: `Todos os dias, das ${siteConfig.businessHours.opens} às ${siteConfig.businessHours.closes}`,
+    value: siteConfig.businessHours.published
+      ? `Todos os dias, das ${siteConfig.businessHours.opens} às ${siteConfig.businessHours.closes}`
+      : null,
     link: undefined,
   },
 ] as const

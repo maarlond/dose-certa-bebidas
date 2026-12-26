@@ -60,7 +60,7 @@ export function Header({ hasPromos, onOpenCart }: HeaderProps) {
             <span className="font-display text-sm uppercase leading-none tracking-wide text-white">
               Dose Certa
             </span>
-            <StoreStatus />
+            {siteConfig.businessHours.published && <StoreStatus />}
           </span>
         </a>
 

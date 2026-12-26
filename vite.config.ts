@@ -30,12 +30,12 @@ const business = {
     addressCountry: 'BR',
   },
   areaServed: { '@type': 'City', name: address.city },
-  openingHoursSpecification: {
+  openingHoursSpecification: businessHours.published ? {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
     opens: businessHours.opens,
     closes: businessHours.closes,
-  },
+  } : undefined,
 }
 
 const structuredData = {

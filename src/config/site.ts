@@ -34,6 +34,8 @@ export const siteConfig = {
   },
   // Horário diário em HH:mm. O fechamento pode cair no dia seguinte.
   businessHours: {
+    // Ativar somente quando os horários estiverem confirmados.
+    published: false,
     timeZone: 'America/Sao_Paulo',
     opens: '18:00',
     closes: '00:00',
