@@ -13,7 +13,6 @@ if (!/^https:\/\/[a-z0-9.-]+\/?$/i.test(publicUrl)) {
 const url = publicUrl.replace(/\/?$/, '/')
 const image = url + 'images/grafite-panoramico.webp'
 const business = {
-  '@context': 'https://schema.org',
   '@type': 'LiquorStore',
   '@id': url + '#loja',
   name: brandName,
@@ -39,6 +38,20 @@ const business = {
   },
 }
 
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    business,
+    {
+      '@type': 'WebSite',
+      name: brandName,
+      alternateName: 'Dose Certa',
+      url,
+      publisher: { '@id': business['@id'] },
+    },
+  ],
+}
+
 export default defineConfig({
   plugins: [
     react(),
@@ -53,7 +66,7 @@ export default defineConfig({
             tag: 'script',
             injectTo: 'head',
             attrs: { type: 'application/ld+json' },
-            children: JSON.stringify(business).replaceAll('<', '\\u003c'),
+            children: JSON.stringify(structuredData).replaceAll('<', '\\u003c'),
           },
         ]
       },
